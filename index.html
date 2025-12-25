@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng sinh nhật!</title>
+    <style>
+        /* Nền gradient đẹp cho nữ */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffc0e0 0%, #e0a8f5 25%, #b8d4ff 50%, #ffc0e0 100%);
+            background-attachment: fixed;
+            color: #fff;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Viền trang trí - không che chữ */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 3px dashed #ffb6c1;
+            border-radius: 30px;
+            box-shadow: inset 0 0 30px rgba(255, 182, 193, 0.15);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Overlay sáng để chữ rõ */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Trang trí góc - hoa nổi */
+        .deco-corner {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .deco-corner.top-left { top: 20px; left: 20px; }
+        .deco-corner.top-right { top: 20px; right: 20px; }
+        .deco-corner.bottom-left { bottom: 20px; left: 20px; }
+        .deco-corner.bottom-right { bottom: 20px; right: 20px; }
+
+        .deco-flower {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff8f0, #ffb6d9);
+            box-shadow: 0 6px 16px rgba(255, 182, 217, 0.5);
+            animation: floatDeco 4s ease-in-out infinite;
+        }
+
+        @keyframes floatDeco {
+            0%, 100% { transform: translateY(0px); opacity: 0.8; }
+            50% { transform: translateY(-8px); opacity: 0.9; }
+        }
+
+        /* Viền ảnh đẹp */
+        .photo-frame {
+            border: 5px solid #ffb6c1;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.6), 0 0 25px rgba(255, 105, 180, 0.4);
+            overflow: hidden;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Dòng tên dưới ảnh */
+        .name-below {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hộp quà */
+        .gift-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            position: relative;
+            margin: 20px auto;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3), 0 0 15px rgba(255, 182, 193, 0.5);
+            animation: bounce 2s infinite;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Hiệu ứng LED */
+        .led-border {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            animation: ledFlicker 1s infinite alternate;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes ledFlicker {
+            0% { box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+            100% { box-shadow: 0 0 20px #ff1493, 0 0 30px #ff1493; }
+        }
+
+        /* Bức thư */
+        .letter {
+            background: linear-gradient(135deg, #ff8fa3, #f375a7);
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
+            border: 2px solid #ffb6c1;
+        }
+
+        .letter h2 {
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            line-height: 1.6;
+            font-size: 0.95em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pháo hoa */
+        .firework {
+            position: absolute;
+            bottom: 10px;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ff4500, #ffd700);
+            border-radius: 50%;
+            animation: explode 2s infinite;
+            z-index: 1;
+        }
+
+        .firework.left { left: 10px; }
+        .firework.right { right: 10px; }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Nút bấm */
+        button {
+            padding: 12px 24px;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+            z-index: 2;
+            position: relative;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 105, 180, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Section ẩn/hiện */
+        .section {
+            display: none;
+            position: relative;
+            z-index: 3;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Happy Birthday lấp lánh */
+        .happy-birthday {
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px #ff69b4;
+            animation: sparkle 2s infinite alternate;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes sparkle {
+            0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px #ff69b4; }
+            100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px #ffb6c1; }
+        }
+
+        /* Yếu tố trang trí */
+        .flower, .teddy, .heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff0f6, #ff6f91);
+            box-shadow: 0 4px 12px rgba(255, 111, 145, 0.4);
+        }
+
+        .teddy {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: radial-gradient(circle at 30% 30%, #fbe7c6, #f5c6a5);
+            box-shadow: 0 4px 12px rgba(245, 198, 165, 0.4);
+        }
+
+        .heart {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            transform: rotate(45deg);
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 8px; }
+        .heart::after { top: 8px; left: 18px; }
+
+        /* Thanh nhạc */
+        .audio-player {
+            display: block !important;
+            margin: 15px auto;
+            width: 320px;
+            background: linear-gradient(135deg, rgba(248, 143, 143, 0.95), rgba(255, 182, 193, 0.15));
+            border-radius: 25px;
+            padding: 12px 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid #ffb6c1;
+            position: relative;
+            z-index: 2;
+        }
+
+        audio {
+            width: 100%;
+            height: 36px;
+            border-radius: 20px;
+        }
+
+        /* Chữ chung */
+        p {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Trang trí góc -->
+    <div class="deco-corner top-left"><div class="deco-flower"></div></div>
+    <div class="deco-corner top-right"><div class="deco-flower"></div></div>
+    <div class="deco-corner bottom-left"><div class="deco-flower"></div></div>
+    <div class="deco-corner bottom-right"><div class="deco-flower"></div></div>
+
+    <!-- Section 1: Ảnh, tên, nhạc -->
+    <div id="section1" class="section active">
+        <div class="photo-frame">
+            <img src="myduyen.jpg" alt="Ảnh" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <p class="name-below">Mỹ Duyên.</p>
+        <div class="audio-player">
+                <source src="happybirthday.mp3" type="audio/mpeg">
+                Chúc mừng sinh nhật
+            </audio>
+        </div>
+        <p>happy birthday! 🎶</p>
+        <button onclick="nextSection(2)">ấn vô</button>
+    </div>
+
+    <!-- Section 2: Happy Birthday, quà -->
+    <div id="section2" class="section">
+        <h1 class="happy-birthday">HAPPY BIRTHDAY!</h1>
+        <p><strong>Mỹ Duyên</strong> — 26/12/2006</p>
+        <p>tích vào hộp quà này.</p>
+        <div class="gift-box" onclick="openGift()">
+            🎁
+            <div class="led-border" id="ledBorder"></div>
+        </div>
+        
+        <!-- Trang trí -->
+        <div class="flower" style="left: 5%; top: 10%;"></div>
+        <div class="flower" style="right: 5%; top: 15%;"></div>
+        <div class="teddy" style="left: 25%; top: 50%;"></div>
+        <div class="teddy" style="right: 25%; top: 55%;"></div>
+        <div class="heart" style="left: 40%; top: 20%;"></div>
+        <div class="heart" style="right: 40%; top: 25%;"></div>
+    </div>
+
+    <!-- Section 3: Thư -->
+    <div id="section3" class="section">
+        <div class="letter">
+            <h2>Happy Birthday.</h2>
+            <p>Chúc mừng sinh nhật Mỹ Duyên 26/12. 🌸<br><br>
+       Chúc cho tuổi mới của m sẽ thật nhiều niềm vui nhá,
+       t không biết chúc gì hay nhưng mà quen m cũng khá lâu và dần ít liên lạc.
+       Nhưng t vẫn chúc m sinh nhật vui vẻ, và có nhiều điều tốt đẹp ở phía trước,
+       dù không ở gần nhưng t vẫn rất vui khi đã gặp và quen m 1 thời gian khá dài,
+       thôi thì chúc cho myduyen qua tuổi mới này sẽ mỉn cười nhiều hơn với cuộc sống nhé,
+        HAPPY BIRTHDAY ✨</p>
+            
+            <div class="firework left"></div>
+            <div class="firework right"></div>
+        </div>
+        
+        <button onclick="nextSection(1)">Trở về trang đầu</button>
+        <button onclick="alert('Chúc mừng!')">Hoàn thành</button>
+    </div>
+
+    <script>
+        // Hàm chuyển section
+        function nextSection(sectionNumber) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            document.getElementById('section' + sectionNumber).classList.add('active');
+        }
+
+        // Mở quà
+        function openGift() {
+            const gift = document.querySelector('.gift-box');
+            const led = document.getElementById('ledBorder');
+            
+            if (led) {
+                led.style.opacity = '1';
+            }
+            if (gift) {
+                gift.style.animation = 'none';
+                gift.textContent = '🎁';
+            }
+            
+            setTimeout(() => {
+                nextSection(3);
+            }, 2000);
+        }
+
+        // Phát nhạc
+        window.onload = function() {
+            const audio = document.getElementById('bgMusic');
+            if (audio) {
+                audio.volume = 0.5;
+                audio.play().catch(() => {
+                    // Do nothing if autoplay blocked
+                });
+            }
+        };
+    </script>
+</body>
+</html>
